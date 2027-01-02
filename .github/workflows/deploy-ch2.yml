@@ -28,7 +28,7 @@ jobs:
             <mirrors>
               <mirror>
                 <id>central-fallback</id>
-                <mirrorOf>my-maven-proxy-central</mirrorOf>
+                <mirrorOf>my-maven-proxy-central,my-maven-proxy-releases</mirrorOf>
                 <url>https://repo1.maven.org/maven2</url>
                 <blocked>false</blocked>
               </mirror>
