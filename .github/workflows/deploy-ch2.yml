@@ -28,7 +28,7 @@ jobs:
             <mirrors>
               <mirror>
                 <id>central-fallback</id>
-                <mirrorOf>my-maven-proxy-central,my-maven-proxy-releases</mirrorOf>
+                <mirrorOf>*,!anypoint-exchange-v3,!mulesoft-releases,!central</mirrorOf>
                 <url>https://repo1.maven.org/maven2</url>
                 <blocked>false</blocked>
               </mirror>
@@ -45,9 +45,11 @@ jobs:
 
       - name: Package and deploy to CloudHub 2.0
         run: |
-          mvn -B -U clean package mule:deploy \
+          mvn -s .ci/settings.xml -B -U clean package mule:deploy \
             -Dmaven.deploy.skip=true \
             -DmuleDeploy \
             -Dmule.businessGroup=CSDIntegration \
             -Dmule.env=Sandbox \
-            -Dch2.target=Cloudhub-US-East-2
+            -Dch2.target=Cloudhub-US-East-2 \
+            -Danypoint.client.id=${{ secrets.ANYPOINT_CLIENT_ID }} \
+            -Danypoint.client.secret=${{ secrets.ANYPOINT_CLIENT_SECRET }}
