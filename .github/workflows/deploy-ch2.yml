@@ -45,7 +45,7 @@ jobs:
 
       - name: Package and deploy to CloudHub 2.0
         run: |
-          mvn -s .ci/settings.xml -B -U clean package mule:deploy \
+          mvn -B -U clean package mule:deploy \
             -Dmaven.deploy.skip=true \
             -DmuleDeploy \
             -Dmule.businessGroup=CSDIntegration \
