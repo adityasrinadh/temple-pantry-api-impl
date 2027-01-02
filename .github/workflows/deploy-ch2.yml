@@ -25,6 +25,14 @@ jobs:
           <settings xmlns="http://maven.apache.org/SETTINGS/1.1.0"
                     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                     xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.1.0 http://maven.apache.org/xsd/settings-1.1.0.xsd">
+            <mirrors>
+              <mirror>
+                <id>central-fallback</id>
+                <mirrorOf>my-maven-proxy-central</mirrorOf>
+                <url>https://repo1.maven.org/maven2</url>
+                <blocked>false</blocked>
+              </mirror>
+            </mirrors>
             <servers>
               <server>
                 <id>anypoint-exchange-v3</id>
@@ -37,7 +45,7 @@ jobs:
 
       - name: Package and deploy to CloudHub 2.0
         run: |
-          mvn -s .ci/settings.xml -B clean package mule:deploy \
+          mvn -s .ci/settings.xml -B -U clean package mule:deploy \
             -Dmaven.deploy.skip=true \
             -DmuleDeploy \
             -Dmule.businessGroup=CSDIntegration \
